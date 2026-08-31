@@ -339,8 +339,14 @@
       /* Skills */
       .skills-grid {
         display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 10px;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+        align-items: start;
+      }
+      @media (max-width: 960px) {
+        .skills-grid {
+          grid-template-columns: 1fr 1fr;
+        }
       }
       @media (max-width: 640px) {
         .skills-grid {
@@ -351,37 +357,35 @@
         background: var(--card);
         border: 1px solid var(--border);
         border-radius: var(--radius-lg);
-        padding: 16px 18px;
+        padding: 20px;
         box-shadow: var(--shadow-sm);
-      }
-      .skill-card.wide {
-        grid-column: 1 / -1;
-        border-color: rgba(184, 146, 42, 0.5);
+        min-height: 110px;
       }
       .skill-card h3 {
-        margin: 0 0 10px;
-        font-size: 10px;
+        margin: 0 0 12px;
+        font-size: 12px;
         font-weight: 600;
         text-transform: uppercase;
-        letter-spacing: 0.1em;
+        letter-spacing: 0.12em;
         color: var(--gold);
       }
       .pill-list {
         display: flex;
         flex-wrap: wrap;
-        gap: 6px;
+        gap: 10px;
       }
       .pill {
         display: inline-flex;
         align-items: center;
-        gap: 6px;
-        padding: 4px 11px;
-        border-radius: 2px;
-        font-size: 13px;
-        font-weight: 400;
+        gap: 10px;
+        padding: 8px 14px;
+        border-radius: 6px;
+        font-size: 15px;
+        font-weight: 500;
         border: 1px solid var(--border);
         background: var(--tag-bg);
         color: var(--ink);
+        box-shadow: var(--shadow-sm);
       }
       .pill.core {
         border-color: rgba(184, 146, 42, 0.4);
@@ -389,8 +393,8 @@
         font-weight: 500;
       }
       .pill .dot {
-        width: 6px;
-        height: 6px;
+        width: 8px;
+        height: 8px;
         border-radius: 50%;
         flex-shrink: 0;
       }
@@ -748,11 +752,10 @@
       <div class="hero">
         <img class="hero-photo" src="images/profile.jpeg" alt="Josh Le Grice" />
         <div>
-          <p class="hero-eyebrow">MSc Data Science · University of Exeter</p>
+          <p class="hero-eyebrow">Bloomberg</p>
           <h1>Josh Le Grice</h1>
           <p class="hero-sub">
-            Data Engineer and Software Engineer specialzing in 
-            scalable financial systems, Python, and C++.
+            Data Engineer & C++ Software Engineer | Bloomberg | MSc Data Science, University of Exeter
           </p>
           <div class="cta">
             <a class="btn primary" href="#projects">View Projects</a>
@@ -806,59 +809,32 @@
         </div>
 
         <div class="skills-grid">
-          <div class="skill-card wide">
+          <div class="skill-card">
             <h3>Core Languages</h3>
             <div class="pill-list">
               <span class="pill core"><span class="dot expert"></span>Python</span>
-              <span class="pill core"><span class="dot expert"></span>SQL</span>
               <span class="pill core"><span class="dot proficient"></span>C++</span>
+              <span class="pill core"><span class="dot proficient"></span>SQL</span>
               <span class="pill"><span class="dot proficient"></span>Bash</span>
-              <span class="pill"><span class="dot proficient"></span>JavaScript</span>
-              <span class="pill"><span class="dot familiar"></span>HTML</span>
-              <span class="pill"><span class="dot familiar"></span>LaTeX</span>
             </div>
           </div>
           <div class="skill-card">
-            <h3>Machine Learning &amp; Deep Learning</h3>
-            <div class="pill-list">
-              <span class="pill"><span class="dot expert"></span>Scikit-learn</span>
-              <span class="pill"><span class="dot expert"></span>PyTorch</span>
-              <span class="pill"><span class="dot expert"></span>LLMs</span>
-              <span class="pill"><span class="dot proficient"></span>Transformers (HF)</span>
-              <span class="pill"><span class="dot proficient"></span>RAG</span>
-              <span class="pill"><span class="dot proficient"></span>Optuna</span>
-            </div>
-          </div>
-          <div class="skill-card">
-            <h3>Quantitative Finance</h3>
-            <div class="pill-list">
-              <span class="pill"><span class="dot proficient"></span>Equity Forecasting</span>
-              <span class="pill"><span class="dot proficient"></span>Algorithmic Trading</span>
-              <span class="pill"><span class="dot proficient"></span>Securities &amp; Derivatives</span>
-              <span class="pill"><span class="dot proficient"></span>Order Book Mechanics</span>
-            </div>
-          </div>
-          <div class="skill-card wide">
-            <h3>Software Engineering</h3>
+            <h3>Systems &amp; Engineering</h3>
             <div class="pill-list">
               <span class="pill core"><span class="dot expert"></span>Git</span>
               <span class="pill"><span class="dot proficient"></span>Docker</span>
               <span class="pill"><span class="dot proficient"></span>CI/CD</span>
-              <span class="pill"><span class="dot proficient"></span>React</span>
-              <span class="pill"><span class="dot proficient"></span>Node.js</span>
-              <span class="pill"><span class="dot proficient"></span>FastAPI</span>
-              <span class="pill"><span class="dot proficient"></span>Streamlit</span>
-              <span class="pill"><span class="dot familiar"></span>GitHub Actions</span>
+              <span class="pill"><span class="dot proficient"></span>Linux</span>
             </div>
           </div>
-          <div class="skill-card wide">
-            <h3>Data &amp; Cloud Infrastructure</h3>
+          <div class="skill-card">
+            <h3>Quantitative &amp; ML</h3>
             <div class="pill-list">
-              <span class="pill"><span class="dot expert"></span>Pandas</span>
-              <span class="pill"><span class="dot proficient"></span>Apache Spark</span>
-              <span class="pill"><span class="dot proficient"></span>ETL Pipelines</span>
-              <span class="pill"><span class="dot proficient"></span>Azure</span>
-              <span class="pill"><span class="dot proficient"></span>Databricks</span>
+              <span class="pill"><span class="dot expert"></span>PyTorch</span>
+              <span class="pill"><span class="dot expert"></span>Scikit-learn</span>
+              <span class="pill"><span class="dot proficient"></span>RAG</span>
+              <span class="pill"><span class="dot proficient"></span>LLMs</span>
+              <span class="pill"><span class="dot proficient"></span>llama.cpp</span>
             </div>
           </div>
         </div>
@@ -872,52 +848,19 @@
               All
             </button>
             <button class="chip" data-filter="featured">Featured</button>
-            <button class="chip" data-filter="ml-ai">ML &amp; AI</button>
+            <button class="chip" data-filter="cpp-systems">C++ Systems</button>
             <button class="chip" data-filter="quant">Quantitative Finance</button>
-            <button class="chip" data-filter="data-eng">
-              Data Engineering
-            </button>
-            <button class="chip" data-filter="software-eng">Software Engineering</button>
-            <button class="chip" data-filter="research">Research</button>
+            <button class="chip" data-filter="ml-ai">ML &amp; AI</button>
+            <button class="chip" data-filter="data-eng">Data Engineering</button>
           </div>
         </div>
         <div class="rule"><div class="rule-diamond"></div></div>
 
         <div class="list" id="plist">
-          <article class="item" data-tags="quant">
-            <div class="thumb">
-              <img src="images/LOB.png" alt="Limit Order Book" />
-            </div>
-            <div class="pad">
-              <div class="item-title">
-                High-Performance Limit Order Book in C++
-              </div>
-              <p class="item-desc">
-                A matching engine built in C++20 replicating core exchange
-                infrastructure. Implements price-time priority matching, O(1)
-                order cancellation via hash-indexed lookup, and fixed-point
-                integer price representation to eliminate floating-point map key
-                errors. Includes VWAP tracking, nanosecond-resolution latency
-                measurement, and test suite covering limit orders, market
-                orders, partial fills, and cancellation.
-              </p>
-              <div class="tags">
-                <span class="tag">C++20</span>
-                <span class="tag">Matching Engine</span>
-              </div>
-              <a
-                class="view"
-                href="https://github.com/JoshLG18/LimitOrderBook"
-                target="_blank"
-                rel="noopener"
-                >GitHub →</a
-              >
-            </div>
-          </article>
 
           <article
             class="item featured"
-            data-tags="featured ml-ai quant data-eng software-eng research"
+            data-tags="featured quant ml-ai"
           >
             <div class="thumb">
               <img src="images/TradingPlatform.png" alt="MSc Dissertation: Advancing Algorithmic Trading" />
@@ -929,11 +872,7 @@
                 <span class="badge-featured">Featured</span>
               </div>
               <p class="item-desc">
-                MSc dissertation using cross-regime Bayesian optimisation to tune TabNet,
-                FT-Transformer, and XGBoost for daily equity signal generation on ~300 S&amp;P
-                500 stocks (2015–2025). The best strategy, an XGBoost-TabNet ensemble,
-                beat the S&amp;P 500 with a 51.26% return and 2.44 Sharpe ratio, explorable via
-                an interactive dashboard.
+                MSc dissertation and backtesting platform applying cross-regime Bayesian optimisation to tune TabNet, FT-Transformer, and XGBoost for daily equity signal generation on ~300 S&amp;P 500 stocks (2015–2025). Delivered a backtesting dashboard and reproducible deployment pipeline; results demonstrate practical quant signal engineering and portfolio construction.
               </p>
               <div class="tags">
                 <span class="tag">Python</span><span class="tag">TabNet</span
@@ -980,7 +919,7 @@
             </div>
           </article>
 
-          <article class="item featured" data-tags="featured ml-ai software-eng">
+          <article class="item featured" data-tags="featured ml-ai">
             <div class="thumb">
               <img src="images/llm.png" alt="Portfolio LLM" />
             </div>
@@ -989,9 +928,7 @@
                 Portfolio LLM <span class="badge-featured">Featured</span>
               </div>
               <p class="item-desc">
-                Interactive RAG application that indexes my CV and projects for
-                semantic retrieval. Deployed live on Streamlit Cloud - try
-                asking it about any of my experience.
+                Interactive RAG application indexing CV and projects for semantic retrieval. Demonstrates system integration of embeddings, vector stores, and model orchestration; deployed and production-tested.
               </p>
               <div class="tags">
                 <span class="tag">Python</span><span class="tag">LLM</span
@@ -1018,7 +955,7 @@
 
           <article
             class="item featured"
-            data-tags="featured ml-ai research quant"
+            data-tags="featured quant"
           >
             <div class="thumb">
               <img src="images/FinNews.png" alt="Sentiment Analysis" />
@@ -1029,11 +966,7 @@
                 Analysis <span class="badge-featured">Featured</span>
               </div>
               <p class="item-desc">
-                Benchmarked MLP, LSTM, and Transformer architectures on
-                financial news sentiment classification. Transformer models
-                delivered the highest performance with 90.3% Accuracy, 0.876 F1
-                Score, and 0.969 ROC-AUC, outperforming RNN baselines across all
-                metrics.
+                Benchmarking MLP, LSTM, and Transformer models for financial news sentiment classification. Focus on reproducible experimentation and evaluation for quant signals derived from news sources; transformers achieved the highest performance in our tests.
               </p>
               <div class="tags">
                 <span class="tag">Python</span><span class="tag">PyTorch</span
@@ -1059,19 +992,42 @@
             </div>
           </article>
 
-          <article class="item featured" data-tags="featured data-eng software-eng">
+          <article class="item featured" data-tags="cpp-systems featured">
+            <div class="thumb">
+              <img src="images/LOB.png" alt="Limit Order Book" />
+            </div>
+            <div class="pad">
+              <div class="item-title">
+                High-Performance Limit Order Book in C++
+                <span class="badge-featured">Featured</span>
+              </div>
+              <p class="item-desc">
+                C++20 matching engine implementing core exchange infrastructure with a focus on performance, low-latency, and production-grade systems engineering. Price-time priority matching, O(1) cancellations, fixed-point price representation, VWAP tracking, and nanosecond latency measurements. Test-suite and benchmarking emphasise systems correctness and throughput.
+              </p>
+              <div class="tags">
+                <span class="tag">C++20</span>
+                <span class="tag">Matching Engine</span>
+              </div>
+              <a
+                class="view"
+                href="https://github.com/JoshLG18/LimitOrderBook"
+                target="_blank"
+                rel="noopener"
+                >GitHub →</a
+              >
+            </div>
+          </article>
+
+          <article class="item" data-tags="data-eng">
             <div class="thumb">
               <img src="images/agriculture.png" alt="Agriculture DB" />
             </div>
             <div class="pad">
               <div class="item-title">
                 Cloud-Hosted Agriculture Database Management System
-                <span class="badge-featured">Featured</span>
               </div>
               <p class="item-desc">
-                Engineered a normalised (3NF) relational database on Azure SQL
-                to analyse UK agricultural sustainability. Built automated
-                Python ingestion pipelines and a Node.js REST API layer.
+                Normalised (3NF) relational database on Azure SQL for UK agricultural sustainability analysis, with automated Python ingestion pipelines and a production-ready REST API layer. Emphasis on data modelling, ingestion reliability, and scalable querying.
               </p>
               <div class="tags">
                 <span class="tag">Azure SQL</span><span class="tag">Python</span
@@ -1104,7 +1060,7 @@
             </div>
           </article>
 
-          <article class="item" data-tags="ml-ai research">
+          <article class="item" data-tags="ml-ai">
             <div class="thumb">
               <img src="images/LLMCW.jpg" alt="Comparing LLM Methods" />
             </div>
@@ -1113,10 +1069,7 @@
                 Comparing LLM Methods: Parameter-Efficient Fine-tuning and Retrieval-Augmented Generation 
               </div>
               <p class="item-desc">
-                Advanced LLM applications coursework comparing full fine-tuning vs. LoRA on DistilBERT, and 
-                implementing RAG for question answering. Achieved 89.8% accuracy with full fine-tuning 
-                and 85.7% with LoRA (49% faster, 99% fewer parameters). RAG system improved answer 
-                quality by 8.5× using retrieved context.
+                Coursework comparing full fine-tuning vs. LoRA on DistilBERT and implementing RAG for QA. Focus on efficient model adaptation and practical retrieval pipelines; trade-offs and deployment implications are documented.
               </p>
               <div class="tags">
                 <span class="tag">PyTorch</span><span class="tag">Transformers</span>
@@ -1131,7 +1084,7 @@
                 >GitHub →</a>
           </article>
 
-          <article class="item" data-tags="ml-ai quant">
+          <article class="item" data-tags="ml-ai">
             <div class="thumb">
               <img src="images/CreditCards.png" alt="Credit Risk" />
             </div>
@@ -1255,61 +1208,9 @@
             </div>
           </article>
 
-          <article class="item" data-tags="ml-ai research">
-            <div class="thumb">
-              <img src="images/diss.png" alt="Dissertation" />
-            </div>
-            <div class="pad">
-              <div class="item-title">
-                ML &amp; Type 1 Diabetes: A Critical Analysis
-              </div>
-              <p class="item-desc">
-                Third-year dissertation evaluating machine learning applications
-                in T1D: glucose forecasting models, diagnostic tools, and
-                closed-loop insulin delivery systems. Highlights include XGBoost
-                achieving 0.99 AUC for hypoglycaemia prediction and dual-hormone
-                systems reaching 93.1% Time in Range (TIR).
-              </p>
-              <div class="tags">
-                <span class="tag">Research</span><span class="tag">ML</span>
-              </div>
-              <a
-                class="view"
-                href="attachments/Dissertation.pdf"
-                target="_blank"
-                rel="noopener"
-                >Read report →</a
-              >
-            </div>
-          </article>
+          <!-- ML & Type 1 Diabetes dissertation archived (removed from main portfolio) -->
 
-          <article class="item" data-tags="research">
-            <div class="thumb">
-              <img src="images/Ethics.png" alt="Ethics Report" />
-            </div>
-            <div class="pad">
-              <div class="item-title">
-                Ethical Considerations in Automated Insulin Delivery
-              </div>
-              <p class="item-desc">
-                Evaluated the Diabeloop DBLG1 AI-driven diabetes management
-                system. Analyzed algorithmic bias, transparency, and fairness
-                through utilitarian and principlism frameworks, proposing
-                collaborative governance strategies.
-              </p>
-              <div class="tags">
-                <span class="tag">Research</span
-                ><span class="tag">AI Ethics</span>
-              </div>
-              <a
-                class="view"
-                href="attachments/EthicsReport.pdf"
-                target="_blank"
-                rel="noopener"
-                >Read report →</a
-              >
-            </div>
-          </article>
+          <!-- Ethics report archived (removed from main portfolio) -->
 
           <article class="item" data-tags="data-eng software-eng">
             <div class="thumb">
@@ -1533,14 +1434,20 @@
           return show;
         });
 
-        // always keep featured at top
+        // always keep featured first, then C++ Systems, then the rest
         const featured = visible.filter((it) =>
           it.dataset.tags.split(/\s+/).includes("featured"),
         );
-        const rest = visible.filter(
+        const remaining = visible.filter(
           (it) => !it.dataset.tags.split(/\s+/).includes("featured"),
         );
-        [...featured, ...rest].forEach((it) => plist.appendChild(it));
+        const cppNext = remaining.filter((it) =>
+          it.dataset.tags.split(/\s+/).includes("cpp-systems"),
+        );
+        const rest = remaining.filter(
+          (it) => !it.dataset.tags.split(/\s+/).includes("cpp-systems"),
+        );
+        [...featured, ...cppNext, ...rest].forEach((it) => plist.appendChild(it));
 
         document.getElementById("projCount").textContent = visible.length;
       }
